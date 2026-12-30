@@ -1,0 +1,12 @@
+* text=auto
+
+*.md text eol=lf
+*.cjs text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
+# 二进制与授权文件不做行尾转换
+*.png binary
+*.jpg binary
+*.zip binary
+config.json -text

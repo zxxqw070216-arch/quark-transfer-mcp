@@ -1,0 +1,45 @@
+name: Markdown lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check markdown links (existence only)
+        run: |
+          node - <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const files = ['README.md', 'README.en.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md',
+            ...fs.readdirSync('docs').filter(f => f.endsWith('.md')).map(f => path.join('docs', f))];
+          let bad = 0;
+          for (const file of files) {
+            if (!fs.existsSync(file)) { console.error('missing file: ' + file); bad++; continue; }
+            const text = fs.readFileSync(file, 'utf8');
+            for (const m of text.matchAll(/\]\(([^)#][^)]*)\)/g)) {
+              const target = m[1];
+              if (/^[a-z]+:/i.test(target) || target.startsWith('#')) continue;
+              const resolved = path.resolve(path.dirname(file), target.split('#')[0]);
+              if (!fs.existsSync(resolved)) { console.error(`${file}: broken link -> ${target}`); bad++; }
+            }
+          }
+          process.exit(bad ? 1 : 0);
+          EOF
+
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: |
+          node -c mcp/mcp.cjs
+          node -c mcp/send.cjs

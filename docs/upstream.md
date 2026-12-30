@@ -16,8 +16,8 @@
 将这份说明和同目录的 `MCP配置.json` 交给 **运行在这台 Windows 电脑上的 Agent**。请让它按自己客户端的配置方式安装下方的本机 MCP。支持导入配置的客户端可以导入该 JSON。手动配置时选择本地命令（stdio），填入以下内容。
 
 - 名称 `quark-transfer`
-- 命令 `C:\Program Files\nodejs\node.exe`
-- 参数 `D:\ZXXQW\桌面工作台\AI工具\夸克互传\mcp.cjs`，整个路径算一个参数
+- 命令 `node`
+- 参数 `<应用目录>\mcp.cjs`，整个路径算一个参数
 
 如果客户端已经有 MCP 配置，将 `quark-transfer` 合并到现有的配置中，保留其他服务器。保存后重载客户端的 MCP 或重启客户端，并检查能看到 `send_to_phone`、`find_phone_files` 和 `download_phone_file`。只有客户端允许修改配置且能运行本机进程时，Agent 才能自行安装。纯网页或云端 Agent 无法直接使用这台电脑的本地命令。
 
@@ -30,7 +30,7 @@
 可以使用下面的 PowerShell 命令。
 
 ```powershell
-$app = 'D:\ZXXQW\桌面工作台\AI工具\夸克互传'
+$app = '<应用目录>'
 node (Join-Path $app 'send.cjs') send 'C:\路径\报告.pdf'
 node (Join-Path $app 'mcp.cjs') find '报告'
 node (Join-Path $app 'mcp.cjs') receive '报告.pdf'
