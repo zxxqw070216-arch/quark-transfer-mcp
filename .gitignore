@@ -1,0 +1,16 @@
+# 夸克官方 CLI 与授权凭据，不入库
+vendor/
+
+# 本地文件与下载
+收到的手机文件/
+发出的电脑文件/
+夸克出站/
+
+# 日志与系统文件
+*.log
+*.bak
+*.pdb
+*.DS_Store
+Thumbs.db
+node_modules/
+.DS_Store
